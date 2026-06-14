@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<!--
+  Admin Dashboard — full-page BorderPane.
+  The sidebar is a VBox (left), main content is a StackPane (center).
+  Child screens are injected into contentArea at runtime.
+-->
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.AdminDashboardController"
+            prefWidth="1100" prefHeight="700"
+            styleClass="content-bg">
+
+    <!-- ── Sidebar ── -->
+    <left>
+        <VBox styleClass="sidebar">
+            <!-- Header -->
+            <VBox styleClass="sidebar-header" spacing="4">
+                <Label text="⚽ SportsGround" styleClass="sidebar-app-name"/>
+                <Label fx:id="sidebarUserLabel" text="Admin" styleClass="sidebar-user-info"/>
+            </VBox>
+
+            <!-- Navigation -->
+            <Label text="MAIN MENU" styleClass="sidebar-section-label"/>
+            <Button fx:id="btnUsers" text="👥  Manage Users" styleClass="sidebar-btn"
+                    onAction="#showUserManagement"/>
+            <Button fx:id="btnGrounds" text="🏟  Manage Grounds" styleClass="sidebar-btn"
+                    onAction="#showGroundManagement"/>
+            <Button fx:id="btnBookings" text="📅  Manage Bookings" styleClass="sidebar-btn"
+                    onAction="#showBookingHistory"/>
+
+            <Label text="REPORTS" styleClass="sidebar-section-label"/>
+            <Button fx:id="btnRevenue" text="💰  Revenue Report" styleClass="sidebar-btn"
+                    onAction="#showRevenueDashboard"/>
+
+            <!-- Spacer -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Logout -->
+            <Button text="🚪  Logout" styleClass="sidebar-logout-btn"
+                    onAction="#handleLogout"
+                    style="-fx-padding: 14 20; -fx-border-color: transparent transparent rgba(220,38,38,0.3) transparent; -fx-border-width: 1 0 0 0;"/>
+        </VBox>
+    </left>
+
+    <!-- ── Content Area ── -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-bg"/>
+    </center>
+</BorderPane>

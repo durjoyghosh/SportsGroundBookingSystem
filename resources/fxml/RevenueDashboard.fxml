@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.RevenueDashboardController"
+      spacing="0" styleClass="content-bg">
+
+    <!-- Header -->
+    <HBox styleClass="page-header" alignment="CENTER_LEFT" spacing="16">
+        <VBox spacing="2">
+            <Label text="Revenue Dashboard" styleClass="page-title"/>
+            <Label text="Financial overview and booking analytics" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="↺ Refresh" styleClass="btn-secondary" onAction="#handleRefresh"
+                style="-fx-padding: 9 16;"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="scroll-pane">
+        <VBox spacing="20" style="-fx-padding: 24;">
+
+            <!-- Summary Cards Row -->
+            <HBox spacing="16">
+                <VBox styleClass="summary-card card-accent-green" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="💰" styleClass="summary-card-icon"/>
+                    <Label fx:id="totalRevenueLabel" text="0.00" styleClass="summary-card-value"/>
+                    <Label text="Total Revenue (Paid)" styleClass="summary-card-label"/>
+                </VBox>
+                <VBox styleClass="summary-card card-accent-blue" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="📅" styleClass="summary-card-icon"/>
+                    <Label fx:id="confirmedCountLabel" text="0" styleClass="summary-card-value"/>
+                    <Label text="Confirmed Bookings" styleClass="summary-card-label"/>
+                </VBox>
+                <VBox styleClass="summary-card card-accent-orange" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="⏳" styleClass="summary-card-icon"/>
+                    <Label fx:id="pendingCountLabel" text="0" styleClass="summary-card-value"/>
+                    <Label text="Pending Bookings" styleClass="summary-card-label"/>
+                </VBox>
+                <VBox styleClass="summary-card card-accent-red" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="✕" styleClass="summary-card-icon"/>
+                    <Label fx:id="cancelledCountLabel" text="0" styleClass="summary-card-value"/>
+                    <Label text="Cancelled Bookings" styleClass="summary-card-label"/>
+                </VBox>
+            </HBox>
+
+            <!-- Charts Row -->
+            <HBox spacing="20">
+                <!-- Revenue by ground type bar chart -->
+                <VBox styleClass="form-section" HBox.hgrow="ALWAYS" spacing="12">
+                    <Label text="Revenue by Sport Type" styleClass="form-section-title"/>
+                    <BarChart fx:id="revenueByTypeChart" prefHeight="280">
+                        <xAxis>
+                            <CategoryAxis label="Sport Type"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Revenue ($)"/>
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+
+                <!-- Booked hours per ground -->
+                <VBox styleClass="form-section" HBox.hgrow="ALWAYS" spacing="12">
+                    <Label text="Booked Hours per Ground" styleClass="form-section-title"/>
+                    <BarChart fx:id="bookedHoursChart" prefHeight="280">
+                        <xAxis>
+                            <CategoryAxis label="Ground"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Hours"/>
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+            </HBox>
+
+            <!-- Revenue breakdown table -->
+            <VBox styleClass="form-section" spacing="12">
+                <Label text="Revenue Breakdown by Sport Type" styleClass="form-section-title"/>
+                <TableView fx:id="revenueTable" prefHeight="200">
+                    <columns>
+                        <TableColumn fx:id="colType" text="Sport Type" prefWidth="200"/>
+                        <TableColumn fx:id="colRevenue" text="Revenue ($)" prefWidth="150"/>
+                        <TableColumn fx:id="colPercentage" text="Share (%)" prefWidth="120"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No revenue data yet."
+                               style="-fx-text-fill: #94a3b8; -fx-font-size: 13px;"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

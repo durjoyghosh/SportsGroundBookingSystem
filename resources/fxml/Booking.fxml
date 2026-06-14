@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.BookingController"
+      spacing="0" styleClass="content-bg">
+
+    <!-- Header -->
+    <HBox styleClass="page-header" alignment="CENTER_LEFT">
+        <VBox spacing="2">
+            <Label text="Book a Sports Ground" styleClass="page-title"/>
+            <Label text="Select ground, date and time slot to make a booking" styleClass="page-subtitle"/>
+        </VBox>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="scroll-pane">
+        <VBox spacing="20" style="-fx-padding: 24;">
+
+            <!-- Booking Form Card -->
+            <VBox styleClass="form-section" spacing="12">
+                <Label text="Booking Details" styleClass="form-section-title"/>
+
+                <HBox spacing="20">
+                    <!-- Left column -->
+                    <VBox spacing="8" HBox.hgrow="ALWAYS">
+                        <Label text="SELECT GROUND" styleClass="field-label"/>
+                        <ComboBox fx:id="groundComboBox" maxWidth="Infinity" promptText="Choose a ground"
+                                  onAction="#handleGroundSelected"/>
+
+                        <Label text="BOOKING DATE" styleClass="field-label"/>
+                        <DatePicker fx:id="bookingDatePicker" maxWidth="Infinity"
+                                    onAction="#handleCheckAvailability"/>
+                    </VBox>
+
+                    <!-- Right column -->
+                    <VBox spacing="8" HBox.hgrow="ALWAYS">
+                        <Label text="START TIME (HH:MM, 24-hr)" styleClass="field-label"/>
+                        <TextField fx:id="startTimeField" promptText="e.g. 14:00" maxWidth="Infinity"
+                                   onKeyReleased="#handleCheckAvailability"/>
+
+                        <Label text="END TIME (HH:MM, 24-hr)" styleClass="field-label"/>
+                        <TextField fx:id="endTimeField" promptText="e.g. 16:00" maxWidth="Infinity"
+                                   onKeyReleased="#handleCheckAvailability"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Ground Info -->
+                <HBox spacing="24" style="-fx-padding: 8 0 0 0;" alignment="CENTER_LEFT">
+                    <VBox spacing="4">
+                        <Label text="GROUND INFO" styleClass="field-label"/>
+                        <Label fx:id="groundInfoLabel" text="—" style="-fx-text-fill: -text-muted; -fx-font-size: 13px;"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="AVAILABILITY" styleClass="field-label"/>
+                        <Label fx:id="availabilityLabel" text="Select a ground and time" styleClass="field-label"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="ESTIMATED COST" styleClass="field-label"/>
+                        <Label fx:id="costLabel" text="—" styleClass="cost-preview"/>
+                    </VBox>
+                </HBox>
+
+                <Label fx:id="errorLabel" text="" style="-fx-text-fill: #dc2626; -fx-font-size: 12px; -fx-wrap-text: true;"/>
+
+                <HBox spacing="12" style="-fx-padding: 8 0 0 0;">
+                    <Button text="✓ Book Now" styleClass="btn-primary" onAction="#handleBookNow"
+                            style="-fx-padding: 12 32;"/>
+                    <Button text="↺ Check Availability" styleClass="btn-secondary"
+                            onAction="#handleCheckAvailability" style="-fx-padding: 12 20;"/>
+                </HBox>
+            </VBox>
+
+            <!-- Existing Bookings for selected ground/date -->
+            <VBox styleClass="form-section" spacing="12">
+                <Label text="Existing Bookings for Selected Date" styleClass="form-section-title"/>
+                <TableView fx:id="existingBookingsTable" prefHeight="180">
+                    <columns>
+                        <TableColumn fx:id="colBookingId" text="Booking ID" prefWidth="90"/>
+                        <TableColumn fx:id="colStartTime" text="Start Time" prefWidth="110"/>
+                        <TableColumn fx:id="colEndTime" text="End Time" prefWidth="110"/>
+                        <TableColumn fx:id="colStatus" text="Status" prefWidth="120"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No bookings on selected date"
+                               style="-fx-text-fill: #94a3b8; -fx-font-size: 13px;"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

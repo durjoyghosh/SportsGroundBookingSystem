@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.UserManagementController"
+      spacing="0" styleClass="content-bg">
+
+    <!-- Header -->
+    <HBox styleClass="page-header" alignment="CENTER_LEFT" spacing="16">
+        <VBox spacing="2">
+            <Label text="User Management" styleClass="page-title"/>
+            <Label text="View, search and manage registered users" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <TextField fx:id="searchField" styleClass="search-field"
+                       promptText="🔍  Search by name or email..." prefWidth="280"
+                       onKeyReleased="#handleSearch"/>
+            <Button text="↺ Refresh" styleClass="btn-secondary" onAction="#handleRefresh"
+                    style="-fx-padding: 9 16;"/>
+        </HBox>
+    </HBox>
+
+    <!-- Stats row -->
+    <HBox spacing="16" style="-fx-padding: 20 20 0 20;">
+        <VBox styleClass="summary-card card-accent-blue" spacing="4" prefWidth="160">
+            <Label fx:id="totalUsersLabel" text="0" styleClass="summary-card-value"/>
+            <Label text="Total Users" styleClass="summary-card-label"/>
+        </VBox>
+        <VBox styleClass="summary-card card-accent-green" spacing="4" prefWidth="160">
+            <Label fx:id="customerCountLabel" text="0" styleClass="summary-card-value"/>
+            <Label text="Customers" styleClass="summary-card-label"/>
+        </VBox>
+        <VBox styleClass="summary-card card-accent-orange" spacing="4" prefWidth="160">
+            <Label fx:id="adminCountLabel" text="0" styleClass="summary-card-value"/>
+            <Label text="Admins" styleClass="summary-card-label"/>
+        </VBox>
+    </HBox>
+
+    <!-- Table -->
+    <VBox spacing="0" VBox.vgrow="ALWAYS" style="-fx-padding: 20;">
+        <TableView fx:id="userTable" VBox.vgrow="ALWAYS" onMouseClicked="#handleRowSelect">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colUsername" text="Username" prefWidth="180"/>
+                <TableColumn fx:id="colEmail" text="Email" prefWidth="240"/>
+                <TableColumn fx:id="colRole" text="Role" prefWidth="120"/>
+            </columns>
+            <placeholder>
+                <Label text="No users found."
+                       style="-fx-text-fill: #94a3b8; -fx-font-size: 13px;"/>
+            </placeholder>
+        </TableView>
+
+        <!-- Action Bar -->
+        <HBox spacing="10" style="-fx-padding: 16 0 0 0;" alignment="CENTER_LEFT">
+            <Button fx:id="deleteBtn" text="🗑 Delete User" styleClass="btn-danger"
+                    onAction="#handleDelete" disable="true"/>
+            <Button fx:id="toggleRoleBtn" text="⇄ Toggle Role" styleClass="btn-warning"
+                    onAction="#handleToggleRole" disable="true"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="selectionLabel" text="Select a row to perform actions"
+                   style="-fx-text-fill: -text-muted; -fx-font-size: 12px;"/>
+        </HBox>
+    </VBox>
+</VBox>

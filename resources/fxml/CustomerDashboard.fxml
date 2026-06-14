@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.CustomerDashboardController"
+            prefWidth="1100" prefHeight="700"
+            styleClass="content-bg">
+
+    <!-- ── Sidebar ── -->
+    <left>
+        <VBox styleClass="sidebar">
+            <VBox styleClass="sidebar-header" spacing="4">
+                <Label text="⚽ SportsGround" styleClass="sidebar-app-name"/>
+                <Label fx:id="sidebarUserLabel" text="Customer" styleClass="sidebar-user-info"/>
+            </VBox>
+
+            <Label text="MAIN MENU" styleClass="sidebar-section-label"/>
+            <Button fx:id="btnAvailableGrounds" text="🏟  Available Grounds" styleClass="sidebar-btn"
+                    onAction="#showAvailableGrounds"/>
+            <Button fx:id="btnBookGround" text="📅  Book a Ground" styleClass="sidebar-btn"
+                    onAction="#showBooking"/>
+            <Button fx:id="btnMyBookings" text="📋  My Bookings" styleClass="sidebar-btn"
+                    onAction="#showMyBookings"/>
+
+            <Label text="ACCOUNT" styleClass="sidebar-section-label"/>
+            <Button fx:id="btnProfile" text="👤  My Profile" styleClass="sidebar-btn"
+                    onAction="#showProfile"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="🚪  Logout" styleClass="sidebar-logout-btn"
+                    onAction="#handleLogout"
+                    style="-fx-padding: 14 20; -fx-border-color: transparent transparent rgba(220,38,38,0.3) transparent; -fx-border-width: 1 0 0 0;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-bg"/>
+    </center>
+</BorderPane>

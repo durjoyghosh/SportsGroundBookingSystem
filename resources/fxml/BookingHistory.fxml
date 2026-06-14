@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.BookingHistoryController"
+      spacing="0" styleClass="content-bg">
+
+    <!-- Header -->
+    <HBox styleClass="page-header" alignment="CENTER_LEFT" spacing="16">
+        <VBox spacing="2">
+            <Label fx:id="pageTitle" text="Booking History" styleClass="page-title"/>
+            <Label fx:id="pageSubtitle" text="View and manage bookings" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <ComboBox fx:id="statusFilterCombo" promptText="All Statuses" style="-fx-pref-width: 150;"/>
+            <TextField fx:id="searchField" styleClass="search-field"
+                       promptText="🔍  Search..." prefWidth="220"
+                       onKeyReleased="#handleSearch"/>
+            <Button text="↺ Refresh" styleClass="btn-secondary" onAction="#handleRefresh"
+                    style="-fx-padding: 9 16;"/>
+        </HBox>
+    </HBox>
+
+    <!-- Table -->
+    <VBox spacing="0" VBox.vgrow="ALWAYS" style="-fx-padding: 20;">
+        <TableView fx:id="bookingTable" VBox.vgrow="ALWAYS" onMouseClicked="#handleRowSelect">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="55"/>
+                <TableColumn fx:id="colGroundName" text="Ground" prefWidth="160"/>
+                <TableColumn fx:id="colDate" text="Date" prefWidth="110"/>
+                <TableColumn fx:id="colStart" text="Start" prefWidth="90"/>
+                <TableColumn fx:id="colEnd" text="End" prefWidth="90"/>
+                <TableColumn fx:id="colAmount" text="Total ($)" prefWidth="90"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="110"/>
+                <TableColumn fx:id="colUserId" text="User ID" prefWidth="80"/>
+            </columns>
+            <placeholder>
+                <Label text="No bookings found."
+                       style="-fx-text-fill: #94a3b8; -fx-font-size: 13px;"/>
+            </placeholder>
+        </TableView>
+
+        <!-- Action Bar -->
+        <HBox spacing="10" style="-fx-padding: 16 0 0 0;" alignment="CENTER_LEFT">
+            <Button fx:id="cancelBtn" text="✕ Cancel Booking" styleClass="btn-danger"
+                    onAction="#handleCancel" disable="true"/>
+            <Button fx:id="payBtn" text="💳 Process Payment" styleClass="btn-success"
+                    onAction="#handlePayment" disable="true"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="selectionLabel" text="Select a row to perform actions"
+                   style="-fx-text-fill: -text-muted; -fx-font-size: 12px;"/>
+        </HBox>
+    </VBox>
+</VBox>

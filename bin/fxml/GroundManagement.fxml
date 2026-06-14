@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.GroundManagementController"
+      spacing="0" styleClass="content-bg">
+
+    <!-- Page Header -->
+    <HBox styleClass="page-header" alignment="CENTER_LEFT" spacing="16">
+        <VBox spacing="2">
+            <Label text="Ground Management" styleClass="page-title"/>
+            <Label text="Add, edit and delete sports grounds" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Add Ground" styleClass="btn-primary" onAction="#handleAdd"
+                style="-fx-padding: 10 20;"/>
+    </HBox>
+
+    <HBox spacing="20" style="-fx-padding: 20;" VBox.vgrow="ALWAYS">
+
+        <!-- ── Form Panel ── -->
+        <VBox styleClass="form-section" spacing="10" prefWidth="320" minWidth="280">
+            <Label text="Ground Details" styleClass="form-section-title"/>
+
+            <Label text="GROUND NAME" styleClass="field-label"/>
+            <TextField fx:id="nameField" promptText="e.g. Main Arena" maxWidth="Infinity"/>
+
+            <Label text="SPORT TYPE" styleClass="field-label"/>
+            <ComboBox fx:id="typeComboBox" maxWidth="Infinity" promptText="Select sport"/>
+
+            <Label text="LOCATION / ZONE" styleClass="field-label"/>
+            <TextField fx:id="locationField" promptText="e.g. Zone A" maxWidth="Infinity"/>
+
+            <Label text="HOURLY RATE ($)" styleClass="field-label"/>
+            <TextField fx:id="priceField" promptText="e.g. 50.00" maxWidth="Infinity"/>
+
+            <Label text="CAPACITY (PLAYERS)" styleClass="field-label"/>
+            <TextField fx:id="capacityField" promptText="e.g. 22" maxWidth="Infinity"/>
+
+            <HBox spacing="6" style="-fx-padding: 4 0 0 0;" alignment="CENTER_LEFT">
+                <CheckBox fx:id="availableCheckBox" text="Available for booking"/>
+            </HBox>
+
+            <Label fx:id="formErrorLabel" text="" style="-fx-text-fill: #dc2626; -fx-font-size: 12px; -fx-wrap-text: true;"/>
+
+            <HBox spacing="8" style="-fx-padding: 8 0 0 0;">
+                <Button fx:id="addBtn" text="Add" styleClass="btn-success" onAction="#handleAdd" prefWidth="80"/>
+                <Button fx:id="updateBtn" text="Update" styleClass="btn-warning" onAction="#handleUpdate" prefWidth="80"/>
+                <Button fx:id="deleteBtn" text="Delete" styleClass="btn-danger" onAction="#handleDelete" prefWidth="80"/>
+                <Button text="Clear" styleClass="btn-secondary" onAction="#handleClear" prefWidth="70"/>
+            </HBox>
+        </VBox>
+
+        <!-- ── Table Panel ── -->
+        <VBox spacing="12" HBox.hgrow="ALWAYS">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" styleClass="search-field"
+                           promptText="🔍  Search grounds..." prefWidth="280"
+                           onKeyReleased="#handleSearch"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="↺ Refresh" styleClass="btn-secondary" onAction="#handleRefresh"
+                        style="-fx-padding: 8 16;"/>
+            </HBox>
+
+            <TableView fx:id="groundTable" VBox.vgrow="ALWAYS" onMouseClicked="#handleRowSelect">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="colName" text="Ground Name" prefWidth="160"/>
+                    <TableColumn fx:id="colType" text="Sport" prefWidth="110"/>
+                    <TableColumn fx:id="colLocation" text="Location" prefWidth="120"/>
+                    <TableColumn fx:id="colPrice" text="Rate (USD)" prefWidth="90"/>
+                    <TableColumn fx:id="colAvailable" text="Status" prefWidth="100"/>
+                </columns>
+                <placeholder>
+                    <Label text="No grounds found. Click '+ Add Ground' to get started."
+                           style="-fx-text-fill: #94a3b8; -fx-font-size: 13px;"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>
